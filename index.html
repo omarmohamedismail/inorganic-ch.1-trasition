@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transition Elements — Chemistry Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Fira+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c12;
+  --surface: #0d1520;
+  --card: #111b2a;
+  --card2: #0f1f30;
+  --border: #1a3050;
+  --cyan: #00d4ff;
+  --teal: #00ffcc;
+  --gold: #ffc85e;
+  --red: #ff4d6d;
+  --purple: #b48aff;
+  --text: #c8dff0;
+  --muted: #5a7a99;
+  --glow: 0 0 20px rgba(0,212,255,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── CANVAS BG ─── */
+#canvas-bg {
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  z-index: 0; pointer-events: none; opacity: 0.35;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(8,12,18,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem; font-weight: 900;
+  color: var(--cyan);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.nav-links { display:flex; gap:28px; list-style:none; }
+.nav-links a {
+  color: var(--muted); text-decoration:none;
+  font-size: 0.8rem; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase;
+  transition: color .3s;
+}
+.nav-links a:hover { color: var(--cyan); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; z-index:1;
+  min-height: 100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  padding: 0 20px;
+  overflow:hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,212,255,0.07) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-tag {
+  font-family: 'Fira Mono', monospace;
+  font-size: 0.7rem; letter-spacing:4px; color: var(--cyan);
+  text-transform: uppercase; margin-bottom: 20px;
+  opacity: 0; animation: fadeUp .8s .3s forwards;
+}
+.hero h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2.5rem,7vw,6rem);
+  font-weight: 900; line-height: 1;
+  background: linear-gradient(135deg, var(--cyan), var(--teal), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+  opacity: 0; animation: fadeUp .8s .5s forwards;
+}
+.hero-sub {
+  font-size: 1.1rem; color: var(--muted); max-width:560px;
+  opacity: 0; animation: fadeUp .8s .7s forwards;
+  margin-bottom: 40px;
+}
+.hero-badges {
+  display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+  opacity: 0; animation: fadeUp .8s .9s forwards;
+}
+.badge {
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.25);
+  border-radius:4px; padding: 6px 18px;
+  font-family:'Fira Mono',monospace; font-size:0.75rem;
+  color: var(--cyan); letter-spacing:1px;
+}
+.scroll-hint {
+  position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  opacity: 0; animation: fadeUp 1s 1.4s forwards;
+}
+.scroll-line {
+  width:1px; height:50px;
+  background: linear-gradient(to bottom, var(--cyan), transparent);
+  animation: pulse 2s infinite;
+}
+
+/* ─── SECTION BASE ─── */
+section { position:relative; z-index:1; padding: 100px 40px; }
+.section-inner { max-width:1200px; margin:0 auto; }
+.section-label {
+  font-family:'Fira Mono',monospace;
+  font-size:0.65rem; letter-spacing:4px; color:var(--cyan);
+  text-transform:uppercase; margin-bottom:12px;
+  display:flex; align-items:center; gap:12px;
+}
+.section-label::before {
+  content:''; display:inline-block;
+  width:30px; height:1px; background:var(--cyan);
+}
+.section-title {
+  font-family:'Orbitron',monospace;
+  font-size: clamp(1.4rem,3.5vw,2.4rem);
+  font-weight:900; margin-bottom:50px;
+  color:#fff;
+}
+.section-title span { color:var(--cyan); }
+
+/* ─── OVERVIEW GRID ─── */
+.overview-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:2px;
+}
+.ov-card {
+  background:var(--card); padding:36px;
+  border:1px solid var(--border);
+  transition: border-color .3s, transform .3s;
+  position:relative; overflow:hidden;
+}
+.ov-card::before {
+  content:''; position:absolute; top:0; left:0; width:3px; height:0;
+  background: linear-gradient(to bottom, var(--cyan), var(--teal));
+  transition: height .4s;
+}
+.ov-card:hover { border-color:rgba(0,212,255,0.4); transform:translateY(-2px); }
+.ov-card:hover::before { height:100%; }
+.ov-title {
+  font-family:'Orbitron',monospace;
+  font-size:0.85rem; font-weight:700; color:var(--cyan);
+  margin-bottom:14px; letter-spacing:2px;
+}
+.ov-text { color:var(--text); font-size:1rem; line-height:1.8; }
+.ov-formula {
+  font-family:'Fira Mono',monospace;
+  background:rgba(0,212,255,0.07); border:1px solid rgba(0,212,255,0.2);
+  border-radius:4px; padding:16px 20px; margin-top:14px;
+  font-size:0.9rem; color:var(--teal);
+}
+.ov-formula span { color:var(--gold); }
+
+/* ─── SERIES TABLE ─── */
+.series-table {
+  width:100%; border-collapse:collapse;
+  font-size:0.95rem;
+}
+.series-table th {
+  font-family:'Orbitron',monospace;
+  font-size:0.65rem; letter-spacing:3px; text-transform:uppercase;
+  color:var(--muted); padding:14px 20px; text-align:left;
+  border-bottom:1px solid var(--border);
+}
+.series-table td {
+  padding:18px 20px; border-bottom:1px solid rgba(26,48,80,0.5);
+  transition: background .3s;
+}
+.series-table tr:hover td { background:rgba(0,212,255,0.04); }
+.series-num {
+  font-family:'Fira Mono',monospace;
+  font-size:1.4rem; font-weight:700; color:var(--cyan);
+}
+.series-sublevel {
+  font-family:'Fira Mono',monospace;
+  display:inline-block; background:rgba(0,255,204,0.1);
+  border:1px solid rgba(0,255,204,0.3);
+  border-radius:4px; padding:3px 12px;
+  color:var(--teal); font-size:0.9rem;
+}
+.series-range { color:var(--text); font-weight:600; }
+.series-start { color:var(--gold); font-family:'Fira Mono',monospace; }
+
+/* ─── ANOMALOUS CONFIG ─── */
+.anom-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;
+}
+.anom-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:6px; padding:24px;
+  transition:all .3s; cursor:default;
+  position:relative; overflow:hidden;
+}
+.anom-card:hover {
+  border-color:var(--gold);
+  box-shadow:0 0 30px rgba(255,200,94,0.1);
+  transform:translateY(-4px);
+}
+.anom-symbol {
+  font-family:'Orbitron',monospace;
+  font-size:2.5rem; font-weight:900; color:var(--gold);
+  line-height:1;
+}
+.anom-name { font-size:0.85rem; color:var(--muted); margin-bottom:12px; }
+.anom-config {
+  font-family:'Fira Mono',monospace; font-size:0.78rem;
+  line-height:2;
+}
+.config-wrong { color:var(--red); text-decoration:line-through; opacity:0.6; }
+.config-right { color:var(--teal); }
+.config-label { font-size:0.65rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-left:6px; }
+.config-reason {
+  display:inline-block; margin-top:8px;
+  background:rgba(0,255,204,0.08); border-radius:3px;
+  padding:3px 8px; font-size:0.65rem; color:var(--teal);
+  letter-spacing:1px; text-transform:uppercase;
+}
+
+/* ─── ELEMENTS SECTION ─── */
+.elements-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;
+}
+.el-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:8px; overflow:hidden;
+  transition:all .35s; position:relative;
+}
+.el-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+.el-header {
+  padding:24px 24px 16px;
+  display:flex; align-items:center; gap:20px;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.el-header::after {
+  content:''; position:absolute; bottom:0; left:0;
+  height:2px; width:0; transition:width .4s;
+}
+.el-card:hover .el-header::after { width:100%; }
+.el-symbol-box {
+  width:64px; height:64px; border-radius:6px;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  flex-shrink:0; border:2px solid;
+  position:relative;
+}
+.el-num {
+  font-family:'Fira Mono',monospace;
+  font-size:0.55rem; position:absolute; top:4px; left:5px;
+  opacity:0.7;
+}
+.el-sym {
+  font-family:'Orbitron',monospace;
+  font-size:1.6rem; font-weight:900; line-height:1;
+}
+.el-group-tag {
+  font-family:'Fira Mono',monospace;
+  font-size:0.5rem; letter-spacing:1px; opacity:0.7;
+  text-transform:uppercase; margin-top:2px;
+}
+.el-info h3 {
+  font-family:'Orbitron',monospace;
+  font-size:1rem; font-weight:700; margin-bottom:4px;
+}
+.el-config {
+  font-family:'Fira Mono',monospace;
+  font-size:0.72rem; color:var(--muted); margin-bottom:4px;
+}
+.el-oxidation {
+  display:flex; gap:4px; flex-wrap:wrap;
+}
+.ox-tag {
+  background:rgba(0,0,0,0.4); border-radius:3px;
+  padding:1px 7px; font-family:'Fira Mono',monospace;
+  font-size:0.65rem;
+}
+.el-body { padding:16px 24px 20px; }
+.el-uses { list-style:none; }
+.el-uses li {
+  padding:7px 0; border-bottom:1px solid rgba(26,48,80,0.4);
+  font-size:0.92rem; color:var(--text);
+  display:flex; gap:10px; align-items:flex-start;
+}
+.el-uses li:last-child { border-bottom:none; }
+.el-uses li::before {
+  content:'›'; color:var(--cyan); font-size:1.1rem;
+  line-height:1.4; flex-shrink:0;
+}
+.el-alloy {
+  background:rgba(0,212,255,0.05); border:1px solid rgba(0,212,255,0.15);
+  border-radius:4px; padding:8px 12px; margin-top:8px;
+  font-size:0.82rem;
+}
+.el-alloy-name {
+  font-family:'Fira Mono',monospace;
+  color:var(--gold); font-size:0.78rem; margin-bottom:3px;
+}
+.reaction-box {
+  background:rgba(0,0,0,0.3); border-left:3px solid var(--teal);
+  padding:10px 14px; margin-top:8px;
+  font-family:'Fira Mono',monospace; font-size:0.78rem;
+  color:var(--teal); line-height:1.8;
+}
+
+/* Element colors */
+.el-sc { --ec:#00d4ff; } .el-sc .el-symbol-box { border-color:#00d4ff; background:rgba(0,212,255,0.08); color:#00d4ff; }
+.el-sc .el-header::after { background:#00d4ff; } .el-sc h3 { color:#00d4ff; }
+.el-ti { --ec:#00ffcc; } .el-ti .el-symbol-box { border-color:#00ffcc; background:rgba(0,255,204,0.08); color:#00ffcc; }
+.el-ti .el-header::after { background:#00ffcc; } .el-ti h3 { color:#00ffcc; }
+.el-v  { --ec:#b48aff; } .el-v  .el-symbol-box { border-color:#b48aff; background:rgba(180,138,255,0.08); color:#b48aff; }
+.el-v  .el-header::after { background:#b48aff; } .el-v  h3 { color:#b48aff; }
+.el-cr { --ec:#ffc85e; } .el-cr .el-symbol-box { border-color:#ffc85e; background:rgba(255,200,94,0.08); color:#ffc85e; }
+.el-cr .el-header::after { background:#ffc85e; } .el-cr h3 { color:#ffc85e; }
+.el-mn { --ec:#ff4d6d; } .el-mn .el-symbol-box { border-color:#ff4d6d; background:rgba(255,77,109,0.08); color:#ff4d6d; }
+.el-mn .el-header::after { background:#ff4d6d; } .el-mn h3 { color:#ff4d6d; }
+.el-fe { --ec:#ff8a50; } .el-fe .el-symbol-box { border-color:#ff8a50; background:rgba(255,138,80,0.08); color:#ff8a50; }
+.el-fe .el-header::after { background:#ff8a50; } .el-fe h3 { color:#ff8a50; }
+.el-co { --ec:#60c0ff; } .el-co .el-symbol-box { border-color:#60c0ff; background:rgba(96,192,255,0.08); color:#60c0ff; }
+.el-co .el-header::after { background:#60c0ff; } .el-co h3 { color:#60c0ff; }
+.el-ni { --ec:#a8e6a3; } .el-ni .el-symbol-box { border-color:#a8e6a3; background:rgba(168,230,163,0.08); color:#a8e6a3; }
+.el-ni .el-header::after { background:#a8e6a3; } .el-ni h3 { color:#a8e6a3; }
+.el-cu { --ec:#e5a830; } .el-cu .el-symbol-box { border-color:#e5a830; background:rgba(229,168,48,0.08); color:#e5a830; }
+.el-cu .el-header::after { background:#e5a830; } .el-cu h3 { color:#e5a830; }
+.el-zn { --ec:#9b8afb; } .el-zn .el-symbol-box { border-color:#9b8afb; background:rgba(155,138,251,0.08); color:#9b8afb; }
+.el-zn .el-header::after { background:#9b8afb; } .el-zn h3 { color:#9b8afb; }
+
+/* ─── OXIDATION NUMBERS ─── */
+.ox-table-wrap {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:8px; overflow:hidden;
+}
+.ox-table {
+  width:100%; border-collapse:collapse;
+}
+.ox-table th {
+  background:rgba(0,212,255,0.06);
+  font-family:'Orbitron',monospace; font-size:0.6rem;
+  letter-spacing:3px; text-transform:uppercase;
+  color:var(--muted); padding:16px 20px; text-align:left;
+  border-bottom:1px solid var(--border);
+}
+.ox-table td {
+  padding:14px 20px; border-bottom:1px solid rgba(26,48,80,0.3);
+  font-size:0.95rem;
+}
+.ox-table tr:last-child td { border-bottom:none; }
+.ox-table tr:hover td { background:rgba(0,212,255,0.03); }
+.ox-el { font-family:'Orbitron',monospace; font-weight:700; }
+.ox-list { display:flex; gap:6px; flex-wrap:wrap; }
+.ox-num {
+  background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.1);
+  border-radius:3px; padding:2px 10px;
+  font-family:'Fira Mono',monospace; font-size:0.8rem;
+}
+.ox-max { border-color:var(--gold); color:var(--gold); background:rgba(255,200,94,0.08); }
+.ox-note { font-size:0.8rem; color:var(--muted); }
+
+/* ─── KEY NOTES ─── */
+#notes { background: linear-gradient(180deg, var(--bg) 0%, rgba(0,20,40,0.95) 50%, var(--bg) 100%); }
+.notes-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:20px;
+}
+.note-card {
+  border-radius:8px; padding:28px;
+  position:relative; overflow:hidden;
+  border:1px solid;
+  transition:transform .3s, box-shadow .3s;
+}
+.note-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 20px 50px rgba(0,0,0,0.4);
+}
+.note-card::before {
+  content:''; position:absolute; top:0; right:0;
+  width:80px; height:80px; border-radius:50%;
+  filter:blur(40px); opacity:0.4;
+}
+.note-cyan { background:rgba(0,212,255,0.04); border-color:rgba(0,212,255,0.25); }
+.note-cyan::before { background:var(--cyan); }
+.note-gold  { background:rgba(255,200,94,0.04); border-color:rgba(255,200,94,0.25); }
+.note-gold::before  { background:var(--gold); }
+.note-teal  { background:rgba(0,255,204,0.04); border-color:rgba(0,255,204,0.25); }
+.note-teal::before  { background:var(--teal); }
+.note-red   { background:rgba(255,77,109,0.04); border-color:rgba(255,77,109,0.25); }
+.note-red::before   { background:var(--red); }
+.note-purple{ background:rgba(180,138,255,0.04); border-color:rgba(180,138,255,0.25); }
+.note-purple::before{ background:var(--purple); }
+.note-orange{ background:rgba(255,138,80,0.04); border-color:rgba(255,138,80,0.25); }
+.note-orange::before{ background:#ff8a50; }
+
+.note-icon {
+  font-size:2rem; margin-bottom:14px;
+}
+.note-title {
+  font-family:'Orbitron',monospace;
+  font-size:0.85rem; font-weight:700; margin-bottom:12px;
+  letter-spacing:1px;
+}
+.note-cyan .note-title { color:var(--cyan); }
+.note-gold .note-title  { color:var(--gold); }
+.note-teal .note-title  { color:var(--teal); }
+.note-red  .note-title  { color:var(--red); }
+.note-purple .note-title{ color:var(--purple); }
+.note-orange .note-title{ color:#ff8a50; }
+.note-body {
+  font-size:0.92rem; line-height:1.8; color:var(--text);
+}
+.note-body strong { color:#fff; }
+.note-highlight {
+  font-family:'Fira Mono',monospace;
+  background:rgba(0,0,0,0.35); border-radius:4px;
+  padding:10px 14px; margin-top:12px;
+  font-size:0.8rem; line-height:1.9;
+}
+.note-cyan .note-highlight { color:var(--cyan); border-left:2px solid var(--cyan); }
+.note-gold .note-highlight  { color:var(--gold); border-left:2px solid var(--gold); }
+.note-teal .note-highlight  { color:var(--teal); border-left:2px solid var(--teal); }
+.note-red  .note-highlight  { color:var(--red);  border-left:2px solid var(--red); }
+.note-purple .note-highlight{ color:var(--purple);border-left:2px solid var(--purple); }
+.note-orange .note-highlight{ color:#ff8a50;      border-left:2px solid #ff8a50; }
+
+/* ─── STABILITY SECTION ─── */
+.stability-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+}
+.stab-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:8px; padding:30px; text-align:center;
+  transition:all .3s;
+}
+.stab-card:hover {
+  border-color:rgba(0,212,255,0.4);
+  background:rgba(0,212,255,0.04);
+  transform:scale(1.03);
+}
+.stab-orbs {
+  display:flex; gap:5px; justify-content:center; flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.orb {
+  width:32px; height:32px; border-radius:3px;
+  border:2px solid var(--muted);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.8rem;
+}
+.orb.filled { border-color:var(--cyan); background:rgba(0,212,255,0.15); color:var(--cyan); }
+.orb.half   { border-color:var(--teal); background:rgba(0,255,204,0.1); color:var(--teal); }
+.orb.empty  { opacity:0.4; }
+.stab-label {
+  font-family:'Orbitron',monospace;
+  font-size:0.85rem; font-weight:700; margin-bottom:8px;
+}
+.stab-card:nth-child(1) .stab-label { color:var(--muted); }
+.stab-card:nth-child(2) .stab-label { color:var(--cyan); }
+.stab-card:nth-child(3) .stab-label { color:var(--teal); }
+.stab-desc { font-size:0.88rem; color:var(--muted); }
+
+/* ─── RULES SECTION ─── */
+.rules-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.rule-item {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:6px; padding:20px 24px;
+  display:flex; gap:16px; align-items:flex-start;
+  transition:border-color .3s;
+}
+.rule-item:hover { border-color:rgba(0,212,255,0.3); }
+.rule-num {
+  font-family:'Orbitron',monospace;
+  font-size:1.5rem; font-weight:900; color:rgba(0,212,255,0.2);
+  line-height:1; flex-shrink:0;
+}
+.rule-text { font-size:0.9rem; line-height:1.7; color:var(--text); }
+.rule-text code {
+  font-family:'Fira Mono',monospace;
+  background:rgba(0,0,0,0.4); padding:1px 6px; border-radius:3px;
+  color:var(--gold); font-size:0.82rem;
+}
+
+/* ─── DIVIDER ─── */
+.section-divider {
+  position:relative; z-index:1;
+  height:1px; background:linear-gradient(to right, transparent, var(--border), transparent);
+  margin:0 40px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  position:relative; z-index:1;
+  text-align:center; padding:50px 40px;
+  border-top:1px solid var(--border);
+}
+.footer-logo {
+  font-family:'Orbitron',monospace;
+  font-size:1.2rem; font-weight:900; color:var(--cyan);
+  letter-spacing:4px; margin-bottom:12px;
+}
+.footer-sub { color:var(--muted); font-size:0.85rem; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes pulse {
+  0%,100% { opacity:1; } 50% { opacity:0.3; }
+}
+@keyframes spin {
+  from { transform:rotate(0deg); } to { transform:rotate(360deg); }
+}
+
+/* Intersection observer fade */
+.reveal {
+  opacity:0; transform:translateY(30px);
+  transition:opacity .7s, transform .7s;
+}
+.reveal.visible {
+  opacity:1; transform:translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width:768px) {
+  nav { padding:14px 20px; }
+  .nav-links { display:none; }
+  section { padding:70px 20px; }
+  .overview-grid { grid-template-columns:1fr; }
+  .stability-grid { grid-template-columns:1fr; }
+  .rules-grid { grid-template-columns:1fr; }
+  .anom-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">⚗ Chem Notes</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#series">Series</a></li>
+    <li><a href="#anomalous">Config</a></li>
+    <li><a href="#elements">Elements</a></li>
+    <li><a href="#oxidation">Oxidation</a></li>
+    <li><a href="#notes">Key Notes</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">// Chemistry — First Transition Series</div>
+  <h1>Transition<br>Elements</h1>
+  <p class="hero-sub">d-block metals that bridge representative elements and noble gases — forming the heart of the periodic table.</p>
+  <div class="hero-badges">
+    <span class="badge">Sc → Zn</span>
+    <span class="badge">d-Sublevel</span>
+    <span class="badge">Multiple Oxidation States</span>
+    <span class="badge">First Transition Series</span>
+  </div>
+  <div class="scroll-hint">
+    <span style="font-family:'Fira Mono',monospace;font-size:0.6rem;letter-spacing:3px;color:var(--muted);">SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-inner">
+    <div class="section-label">01 — Introduction</div>
+    <h2 class="section-title">What are <span>Transition Elements?</span></h2>
+    <div class="overview-grid">
+      <div class="ov-card reveal">
+        <div class="ov-title">Main Transition Elements</div>
+        <div class="ov-text">Elements that occupy the <strong style="color:var(--cyan)">d-sublevel</strong>. Found in the <strong style="color:var(--cyan)">middle of the periodic table</strong> between representative elements and noble gases.</div>
+        <div class="ov-formula">General config: <span>ns¹⁻² , (n-1)d¹⁻¹⁰</span><br>Example: <span>4s² , 3d⁷</span></div>
+      </div>
+      <div class="ov-card reveal">
+        <div class="ov-title">Inner Transition Elements</div>
+        <div class="ov-text">Elements that occupy the <strong style="color:var(--gold)">f-sublevel</strong>. Located below the main periodic table in two rows.</div>
+        <div class="ov-formula">
+          <span style="color:#88aacc">4f → Lanthanides (rare earth)</span><br>
+          <span style="color:#88aacc">5f → Actinides (radioactive)</span>
+        </div>
+      </div>
+      <div class="ov-card reveal">
+        <div class="ov-title">Definition of a Transition Element</div>
+        <div class="ov-text">An element that <strong style="color:var(--cyan)">has at least one single (unpaired) electron in the d-sublevel</strong> — either in its elemental form or in one of its ionic oxidation states.</div>
+        <div class="ov-formula"><span>★</span> Zn is NOT a true transition element — d¹⁰ fully paired in all states<br><span>★</span> Cu IS — d⁹ in Cu⁺² state</div>
+      </div>
+      <div class="ov-card reveal">
+        <div class="ov-title">d-Sublevel Structure</div>
+        <div class="ov-text">The d-sublevel contains <strong style="color:var(--teal)">5 orbitals</strong>, each holding 2 electrons for a maximum of <strong style="color:var(--teal)">10 electrons</strong>.</div>
+        <div class="ov-formula" style="font-size:1.1rem; letter-spacing:4px;">
+          <span style="color:#fff">↑↓</span>  <span style="color:#fff">↑↓</span>  <span style="color:#fff">↑↓</span>  <span style="color:#fff">↑↓</span>  <span style="color:#fff">↑↓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SERIES -->
+<section id="series">
+  <div class="section-inner">
+    <div class="section-label">02 — Classification</div>
+    <h2 class="section-title">Transition <span>Series</span></h2>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;" class="reveal">
+      <table class="series-table">
+        <thead>
+          <tr>
+            <th>Series</th>
+            <th>Sublevel Filled</th>
+            <th>Range (Z)</th>
+            <th>Start Element</th>
+            <th>End Element</th>
+            <th>Period</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="series-num">1st</span></td>
+            <td><span class="series-sublevel">3d</span></td>
+            <td class="series-range">21 → 30</td>
+            <td class="series-start">Sc (21)</td>
+            <td style="color:var(--muted)">Zn (30)</td>
+            <td style="color:var(--text);font-family:'Fira Mono',monospace">4</td>
+          </tr>
+          <tr>
+            <td><span class="series-num">2nd</span></td>
+            <td><span class="series-sublevel">4d</span></td>
+            <td class="series-range">39 → 48</td>
+            <td class="series-start">Y (39)</td>
+            <td style="color:var(--muted)">Cd (48)</td>
+            <td style="color:var(--text);font-family:'Fira Mono',monospace">5</td>
+          </tr>
+          <tr>
+            <td><span class="series-num">3rd</span></td>
+            <td><span class="series-sublevel">5d</span></td>
+            <td class="series-range">57 → 80</td>
+            <td class="series-start">La (57)</td>
+            <td style="color:var(--muted)">Hg (80)</td>
+            <td style="color:var(--text);font-family:'Fira Mono',monospace">6</td>
+          </tr>
+          <tr>
+            <td><span class="series-num">4th</span></td>
+            <td><span class="series-sublevel">6d</span></td>
+            <td class="series-range">89 → 112</td>
+            <td class="series-start">Ac (89)</td>
+            <td style="color:var(--muted)">Z=112</td>
+            <td style="color:var(--text);font-family:'Fira Mono',monospace">7</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Period & Group Calc -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;">
+      <div class="ov-card reveal">
+        <div class="ov-title">Period Number</div>
+        <div class="ov-text">Equal to the <strong style="color:var(--cyan)">principal quantum number of last s</strong>, or principal quantum number of d <strong style="color:var(--cyan)">+ 1</strong></div>
+        <div class="ov-formula">
+          Ar, 4s², 3d⁵ → Period <span>4</span> (n of s = 4)<br>
+          Xe, 6s², 4f¹⁴, 5d → Period <span>6</span> (n of d+1 = 5+1)
+        </div>
+      </div>
+      <div class="ov-card reveal">
+        <div class="ov-title">Group Number (General)</div>
+        <div class="ov-text">= Electrons in last s <strong style="color:var(--teal)">+</strong> Electrons in last d</div>
+        <div class="ov-formula">
+          Ar, 4s², 3d⁵ → Group <span>2+5 = 7</span><br>
+          Kr, 5s², 4d³ → Group <span>2+3 = 5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ANOMALOUS CONFIG -->
+<section id="anomalous">
+  <div class="section-inner">
+    <div class="section-label">03 — Electronic Configuration</div>
+    <h2 class="section-title">Anomalous <span>Configurations</span></h2>
+    <p class="reveal" style="color:var(--muted);margin-bottom:36px;font-size:1rem;max-width:700px;">These elements deviate from the expected filling order because half-filled and fully-filled d-sublevels offer extra stability due to symmetrical electron distribution and exchange energy.</p>
+
+    <!-- Stability cards -->
+    <div class="stability-grid reveal" style="margin-bottom:40px;">
+      <div class="stab-card">
+        <div class="stab-orbs">
+          <div class="orb empty"></div><div class="orb empty"></div><div class="orb empty"></div><div class="orb empty"></div><div class="orb empty"></div>
+        </div>
+        <div class="stab-label">Empty Sublevel</div>
+        <div class="stab-desc">d⁰ — Fully empty, inherently stable</div>
+      </div>
+      <div class="stab-card">
+        <div class="stab-orbs">
+          <div class="orb half">↑</div><div class="orb half">↑</div><div class="orb half">↑</div><div class="orb half">↑</div><div class="orb half">↑</div>
+        </div>
+        <div class="stab-label">Half Filled</div>
+        <div class="stab-desc">d⁵ — Maximum exchange energy & symmetry</div>
+      </div>
+      <div class="stab-card">
+        <div class="stab-orbs">
+          <div class="orb filled">↑↓</div><div class="orb filled">↑↓</div><div class="orb filled">↑↓</div><div class="orb filled">↑↓</div><div class="orb filled">↑↓</div>
+        </div>
+        <div class="stab-label">Completely Filled</div>
+        <div class="stab-desc">d¹⁰ — Fully paired, maximum stability</div>
+      </div>
+    </div>
+
+    <div class="anom-grid">
+      <div class="anom-card reveal">
+        <div class="anom-symbol">Cr</div>
+        <div class="anom-name">Chromium — 24</div>
+        <div class="anom-config">
+          <div class="config-wrong">[Ar] 4s² 3d⁴</div>
+          <div class="config-right">[Ar] 4s¹ 3d⁵ <span class="config-label">actual</span></div>
+        </div>
+        <span class="config-reason">Half-filled d⁵ more stable</span>
+      </div>
+      <div class="anom-card reveal">
+        <div class="anom-symbol">Mo</div>
+        <div class="anom-name">Molybdenum — 42</div>
+        <div class="anom-config">
+          <div class="config-wrong">[Kr] 5s² 4d⁴</div>
+          <div class="config-right">[Kr] 5s¹ 4d⁵ <span class="config-label">actual</span></div>
+        </div>
+        <span class="config-reason">Half-filled d⁵ more stable</span>
+      </div>
+      <div class="anom-card reveal">
+        <div class="anom-symbol">Cu</div>
+        <div class="anom-name">Copper — 29</div>
+        <div class="anom-config">
+          <div class="config-wrong">[Ar] 4s² 3d⁹</div>
+          <div class="config-right">[Ar] 4s¹ 3d¹⁰ <span class="config-label">actual</span></div>
+        </div>
+        <span class="config-reason">Fully filled d¹⁰ more stable</span>
+      </div>
+      <div class="anom-card reveal">
+        <div class="anom-symbol">Ag</div>
+        <div class="anom-name">Silver — 47</div>
+        <div class="anom-config">
+          <div class="config-wrong">[Kr] 5s² 4d⁹</div>
+          <div class="config-right">[Kr] 5s¹ 4d¹⁰ <span class="config-label">actual</span></div>
+        </div>
+        <span class="config-reason">Fully filled d¹⁰ more stable</span>
+      </div>
+      <div class="anom-card reveal">
+        <div class="anom-symbol">Au</div>
+        <div class="anom-name">Gold — 79</div>
+        <div class="anom-config">
+          <div class="config-right">[Xe] 6s¹ 4f¹⁴ 5d¹⁰ <span class="config-label">actual</span></div>
+        </div>
+        <span class="config-reason">Fully filled d¹⁰ more stable</span>
+      </div>
+      <div class="anom-card reveal" style="border-color:rgba(0,212,255,0.2);">
+        <div class="anom-symbol" style="font-size:1.4rem;color:var(--cyan)">Losing e⁻</div>
+        <div class="anom-name" style="margin-top:6px">Ionization Rule</div>
+        <div class="anom-config" style="font-size:0.85rem;">
+          <div style="color:var(--text)">Electrons are always lost from the <strong style="color:var(--cyan)">outermost energy sublevel</strong> (farthest from nucleus)</div>
+        </div>
+        <div style="margin-top:10px;font-family:'Fira Mono',monospace;font-size:0.75rem;color:var(--teal)">s before d in removal order</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ELEMENTS SECTION -->
+<section id="elements">
+  <div class="section-inner">
+    <div class="section-label">04 — Economic Uses</div>
+    <h2 class="section-title">Elements of the <span>First Series</span></h2>
+    <div class="elements-grid">
+
+      <!-- SCANDIUM -->
+      <div class="el-card el-sc reveal">
+        <div class="el-header">
+          <div class="el-symbol-box">
+            <span class="el-num">21</span>
+            <span class="el-sym">Sc</span>
+            <span class="el-group-tag">3B</span>
+          </div>
+          <div class="el-info">
+            <h3>Scandium</h3>
+            <div class="el-config">[Ar] 4s² 3d¹</div>
+            <div class="el-oxidation"><span class="ox-tag" style="border-color:#00d4ff;color:#00d4ff">+3</span></div>
+          </div>
+        </div>
+        <div class="el-body">
+          <ul class="el-uses">
+            <li>Rare metal — found in large areas of Earth's crust</li>
+            <li>Characterized by hardness</li>
+          </ul>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Sc–Al Alloy</div>
+            Hard + Light → MIG fighter jets, weapons, water/land tanks
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Sc–Hg Vapour Lamp</div>
+            Light efficiency like sunlight → photographic TV at night, border & submarine lamps, stadium lights, factory night shifts
+          </div>
+        </div>
+      </div>
+
+      <!-- TITANIUM -->
+      <div class="el-card el-ti reveal">
+        <div class="el-header">
+          <div class="el-symbol-box">
+            <span class="el-num">22</span>
+            <span class="el-sym">Ti</span>
+            <span class="el-group-tag">4B</span>
+          </div>
+          <div class="el-info">
+            <h3>Titanium</h3>
+            <div class="el-config">[Ar] 4s² 3d²</div>
+            <div class="el-oxidation">
+              <span class="ox-tag">+2</span><span class="ox-tag">+3</span><span class="ox-tag ox-max">+4</span>
+            </div>
+          </div>
+        </div>
+        <div class="el-body">
+          <ul class="el-uses">
+            <li>Hard as steel but <strong>lighter than steel</strong></li>
+            <li>Maintains durability at high temperatures</li>
+            <li>Not toxic — body doesn't reject it</li>
+          </ul>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Pure Ti</div>
+            Teeth implantation, artificial joints, plates & nails for broken bones
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Ti–Al Alloy</div>
+            Maintains Al durability at high temp → space shuttles, rockets
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">TiO₂ — Titanium Dioxide</div>
+            Sunblock creams — especially in nanoscale, highly protects from UV rays
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Ti–Ni Nitinol Alloy</div>
+            Shape memory — teeth corrections
+          </div>
+        </div>
+      </div>
+
+      <!-- VANADIUM -->
+      <div class="el-card el-v reveal">
+        <div class="el-header">
+          <div class="el-symbol-box">
+            <span class="el-num">23</span>
+            <span class="el-sym">V</span>
+            <span class="el-group-tag">5B</span>
+          </div>
+          <div class="el-info">
+            <h3>Vanadium</h3>
+            <div class="el-config">[Ar] 4s² 3d³</div>
+            <div class="el-oxidation">
+              <span class="ox-tag">+2</span><span class="ox-tag">+3</span><span class="ox-tag">+4</span><span class="ox-tag ox-max">+5</span>
+            </div>
+          </div>
+        </div>
+        <div class="el-body">
+          <div class="el-alloy">
+            <div class="el-alloy-name">V–Steel (V–Fe–C)</div>
+            Extreme hardness & high resistance to corrosion → car springs, gears of motors in high-speed planes
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">V₂O₅ — Vanadium Pentoxide</div>
+            Dyes for ceramic & glass manufacturing; catalyst in magnet manufacturing
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">V₂O₅ as Catalyst — Contact Method</div>
+            <div class="reaction-box">SO₂ + ½O₂ → [V₂O₅, 450°C] → SO₃<br>SO₃ + H₂O → H₂SO₄</div>
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">V₂O₅ — Benzoic Acid Preparation</div>
+            Oxidation of toluene (C₆H₅–CH₃) at 400°C
+          </div>
+        </div>
+      </div>
+
+      <!-- CHROMIUM -->
+      <div class="el-card el-cr reveal">
+        <div class="el-header">
+          <div class="el-symbol-box">
+            <span class="el-num">24</span>
+            <span class="el-sym">Cr</span>
+            <span class="el-group-tag">6B</span>
+          </div>
+          <div class="el-info">
+            <h3>Chromium</h3>
+            <div class="el-config">[Ar] 4s¹ 3d⁵ ⚡</div>
+            <div class="el-oxidation">
+              <span class="ox-tag">+2</span><span class="ox-tag">+3</span><span class="ox-tag">+4</span><span class="ox-tag">+5</span><span class="ox-tag ox-max">+6</span>
+            </div>
+          </div>
+        </div>
+        <div class="el-body">
+          <ul class="el-uses">
+            <li>Very active metal — except resistance to O₂ (passivity)</li>
+          </ul>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Passivity Phenomenon (Al, Cr)</div>
+            Large-sized, non-porous Cr₂O₃ layer protects inner layers from reaction. Ratio before:after exposure = 2:1
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Stainless Steel (Fe–Cr)</div>
+            Iron protected from air by Cr's passivity
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Pure Cr</div>
+            Metal plating, leather tanning
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Cr₂O₃</div>
+            Chromium III oxide — used as dye
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">K₂Cr₂O₇ — Potassium Dichromate</div>
+            Strong oxidizing agent
+          </div>
+        </div>
+      </div>
+
+      <!-- MANGANESE -->
+      <div class="el-card el-mn reveal">
+        <div class="el-header">
+          <div class="el-symbol-box">
+            <span class="el-num">25</span>
+            <span class="el-sym">Mn</span>
+            <span class="el-group-tag">7B</span>
+          </div>
+          <div class="el-info">
+            <h3>Manganese</h3>
+            <div class="el-config">[Ar] 4s² 3d⁵</div>
+            <div class="el-oxidation">
+              <span class="ox-tag">+2</span><span class="ox-tag">+3</span><span class="ox-tag">+4</span><span class="ox-tag">+5</span><span class="ox-tag">+6</span><span class="ox-tag ox-max">+7</span>
+            </div>
+          </div>
+        </div>
+        <div class="el-body">
+          <ul class="el-uses">
+            <li>Not used in pure state — too brittle & fragile</li>
+          </ul>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Mn–Al Alloy</div>
+            Corrosion resistant → used in cans
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Mn–Fe Ferromanganese</div>
+            Harder than steel → used in railway tracks
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">MnO₂ — Manganese Dioxide</div>
+            1- Oxidizing agent in dry cells<br>
+            2- Catalyst for H₂O₂ decomposition → 2H₂O₂ → 2H₂O + O₂
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">MnSO₄ — Manganese Sulphate</div>
+            Anti-fungal (fungicide) — but not safe
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">KMnO₄ — Potassium Permanganate</div>
+            1- Antiseptic / disinfectant, cleaning clinics & fish tanks<br>
+            2- Dermatology treatment<br>
+            3- Very strong oxidizing agent
+          </div>
+        </div>
+      </div>
+
+      <!-- IRON -->
+      <div class="el-card el-fe reveal">
+        <div class="el-header">
+          <div class="el-symbol-box">
+            <span class="el-num">26</span>
+            <span class="el-sym">Fe</span>
+            <span class="el-group-tag">VIII</span>
+          </div>
+          <div class="el-info">
+            <h3>Iron</h3>
+            <div class="el-config">[Ar] 4s² 3d⁶</div>
+            <div class="el-oxidation">
+              <span class="ox-tag">+2</span><span class="ox-tag ox-max">+3</span><span class="ox-tag" style="opacity:.5">+6 rare</span>
+            </div>
+          </div>
+        </div>
+        <div class="el-body">
+          <ul class="el-uses">
+            <li>Not used in pure form — too soft</li>
+            <li>Pipes, reinforced concrete, guns, electrical towers (pylons), surgical tools</li>
+          </ul>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Catalyst — Haber-Bosch (Fe/Mo, 200°C, 500°C)</div>
+            <div class="reaction-box">N₂ + 3H₂ → 2NH₃</div>
+            Preparation of ammonia
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Catalyst — Fisher-Tropish (Fe, Δ)</div>
+            Converts water gas (CO + H₂) into liquid fuel (hydrocarbons)
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">FeCl₃ — Iron III Chloride</div>
+            Catalyst in halogenation of benzene by substitution
+            <div class="reaction-box">C₆H₆ + Cl₂ → [FeCl₃] → C₆H₅Cl + HCl</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COBALT -->
+      <div class="el-card el-co reveal">
+        <div class="el-header">
+          <div class="el-symbol-box">
+            <span class="el-num">27</span>
+            <span class="el-sym">Co</span>
+            <span class="el-group-tag">VIII</span>
+          </div>
+          <div class="el-info">
+            <h3>Cobalt</h3>
+            <div class="el-config">[Ar] 4s² 3d⁷</div>
+            <div class="el-oxidation">
+              <span class="ox-tag">+2</span><span class="ox-tag ox-max">+3</span><span class="ox-tag">+4</span>
+            </div>
+          </div>
+        </div>
+        <div class="el-body">
+          <ul class="el-uses">
+            <li>Characterized by magnetic properties like iron [Magnetized elements: Fe, Co]</li>
+          </ul>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Uses of Co</div>
+            1- Manufacturing of magnets<br>
+            2- Batteries of modern cars [LiCoO₂]
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">⁶⁰Co — Cobalt-60 Isotope (most common)</div>
+            Radiates X-rays with high penetrating power → used in:<br>
+            1- Preservation of foods<br>
+            2- Detection of product quality (cracks, weldings)<br>
+            3- Detection & treatment of tumors (cancer)
+          </div>
+        </div>
+      </div>
+
+      <!-- NICKEL -->
+      <div class="el-card el-ni reveal">
+        <div class="el-header">
+          <div class="el-symbol-box">
+            <span class="el-num">28</span>
+            <span class="el-sym">Ni</span>
+            <span class="el-group-tag">VIII</span>
+          </div>
+          <div class="el-info">
+            <h3>Nickel</h3>
+            <div class="el-config">[Ar] 4s² 3d⁸</div>
+            <div class="el-oxidation">
+              <span class="ox-tag ox-max">+2</span><span class="ox-tag" style="opacity:.5">+3 rare</span>
+            </div>
+          </div>
+        </div>
+        <div class="el-body">
+          <ul class="el-uses">
+            <li>Pure Ni: Metal plating to protect from corrosion, gives shiny appearance</li>
+            <li>Catalyst in hydrogenation of vegetable oils (unsaturated → saturated)</li>
+          </ul>
+          <div class="reaction-box">Vegetable oil + H₂ → [Ni/Δ] → Artificial solid fats</div>
+          <div class="el-alloy" style="margin-top:10px">
+            <div class="el-alloy-name">Ni–Steel (Ni–Fe–C)</div>
+            Resistant to corrosion & acids → containers for acids
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Ni–Cd Battery</div>
+            Rechargeable battery
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Ni–Cr Alloy</div>
+            Resistant to corrosion at high temp → heating coils, electrical furnaces
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Ti–Ni Nitinol</div>
+            Teeth corrections (shape memory alloy)
+          </div>
+        </div>
+      </div>
+
+      <!-- COPPER -->
+      <div class="el-card el-cu reveal">
+        <div class="el-header">
+          <div class="el-symbol-box">
+            <span class="el-num">29</span>
+            <span class="el-sym">Cu</span>
+            <span class="el-group-tag">IB</span>
+          </div>
+          <div class="el-info">
+            <h3>Copper</h3>
+            <div class="el-config">[Ar] 4s¹ 3d¹⁰ ⚡</div>
+            <div class="el-oxidation">
+              <span class="ox-tag ox-max">+1</span><span class="ox-tag">+2</span>
+            </div>
+          </div>
+        </div>
+        <div class="el-body">
+          <ul class="el-uses">
+            <li>First discovered metal in history</li>
+            <li>Electrical wires & circuits, coins, statues, accessories</li>
+            <li>Coinage metals: Cu, Ag, Au (Transition) — Al (Representative)</li>
+          </ul>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Cu–Zn → Brass</div>
+            Covers handles of doors — protects from corrosion
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Cu–Sn → Bronze</div>
+            Used in statues and medals
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">CuSO₄ — Copper II Sulphate</div>
+            Fungicide (safe) → water purification; insecticide
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">Fehling Solution (Cu compound)</div>
+            Detects presence of glucose — color changes blue to orange → used to detect diabetic patients
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">CuCrO₄ — Copper II Chromate</div>
+            Catalyst in reduction of carboxylic acids → CH₃COOH + 2H₂ → [CuCrO₄, 200°C] → C₂H₅OH
+          </div>
+        </div>
+      </div>
+
+      <!-- ZINC -->
+      <div class="el-card el-zn reveal">
+        <div class="el-header">
+          <div class="el-symbol-box">
+            <span class="el-num">30</span>
+            <span class="el-sym">Zn</span>
+            <span class="el-group-tag">IIB</span>
+          </div>
+          <div class="el-info">
+            <h3>Zinc</h3>
+            <div class="el-config">[Ar] 4s² 3d¹⁰</div>
+            <div class="el-oxidation">
+              <span class="ox-tag ox-max">+2</span>
+            </div>
+          </div>
+        </div>
+        <div class="el-body">
+          <ul class="el-uses">
+            <li>Pure Zn — Galvanization (metal plating to protect from corrosion)</li>
+            <li>Reducing agent — reduces phenol to benzene</li>
+          </ul>
+          <div class="el-alloy">
+            <div class="el-alloy-name">ZnO — Zinc Oxide</div>
+            Cosmetics, paints, rubber manufacturing
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">ZnS — Zinc Sulphide</div>
+            Illuminating paints; X-ray screens
+          </div>
+          <div class="el-alloy">
+            <div class="el-alloy-name">ZnCl₂ — Zinc Chloride</div>
+            Catalyst in reactions of alcohols
+            <div class="reaction-box">C₂H₅OH + HCl → [ZnCl₂] → C₂H₅Cl + H₂O</div>
+          </div>
+          <div style="margin-top:10px;background:rgba(155,138,251,0.08);border:1px solid rgba(155,138,251,0.2);border-radius:4px;padding:8px 12px;font-size:0.82rem;color:#9b8afb;">
+            ★ Zn is technically NOT a transition element — its d¹⁰ is always complete in all states
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- OXIDATION NUMBERS -->
+<section id="oxidation">
+  <div class="section-inner">
+    <div class="section-label">05 — Redox Chemistry</div>
+    <h2 class="section-title">Oxidation <span>Numbers</span></h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:40px;">
+      <div class="ov-card reveal">
+        <div class="ov-title" style="color:var(--red)">Oxidation</div>
+        <div class="ov-text"><strong>Loss of electrons</strong> with <strong>increase</strong> in oxidation number</div>
+        <div class="ov-formula">
+          Fe²⁺ → oxidation → <span>Fe³⁺</span><br>
+          <span style="color:#888">[Ar] 3d⁶ → [Ar] 3d⁵</span>
+        </div>
+      </div>
+      <div class="ov-card reveal">
+        <div class="ov-title" style="color:var(--teal)">Reduction</div>
+        <div class="ov-text"><strong>Gain of electrons</strong> with <strong>decrease</strong> in oxidation number</div>
+        <div class="ov-formula">
+          Mn³⁺ → reduction → <span>Mn²⁺</span><br>
+          <span style="color:#888">[Ar] 3d⁴ → [Ar] 3d⁵</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oxidation table -->
+    <div class="ox-table-wrap reveal">
+      <table class="ox-table">
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Symbol</th>
+            <th>Config</th>
+            <th>Oxidation States</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ox-el" style="color:#00d4ff">Scandium</span></td>
+            <td style="font-family:'Fira Mono',monospace;color:#00d4ff">Sc</td>
+            <td style="font-family:'Fira Mono',monospace;font-size:0.8rem;color:var(--muted)">[Ar] 4s² 3d¹</td>
+            <td><div class="ox-list"><span class="ox-num ox-max">+3</span></div></td>
+            <td class="ox-note">Only +3</td>
+          </tr>
+          <tr>
+            <td><span class="ox-el" style="color:#00ffcc">Titanium</span></td>
+            <td style="font-family:'Fira Mono',monospace;color:#00ffcc">Ti</td>
+            <td style="font-family:'Fira Mono',monospace;font-size:0.8rem;color:var(--muted)">[Ar] 4s² 3d²</td>
+            <td><div class="ox-list"><span class="ox-num">+2</span><span class="ox-num">+3</span><span class="ox-num ox-max">+4</span></div></td>
+            <td class="ox-note">Most stable: +4</td>
+          </tr>
+          <tr>
+            <td><span class="ox-el" style="color:#b48aff">Vanadium</span></td>
+            <td style="font-family:'Fira Mono',monospace;color:#b48aff">V</td>
+            <td style="font-family:'Fira Mono',monospace;font-size:0.8rem;color:var(--muted)">[Ar] 4s² 3d³</td>
+            <td><div class="ox-list"><span class="ox-num">+2</span><span class="ox-num">+3</span><span class="ox-num">+4</span><span class="ox-num ox-max">+5</span></div></td>
+            <td class="ox-note">+6 difficult to reach</td>
+          </tr>
+          <tr>
+            <td><span class="ox-el" style="color:#ffc85e">Chromium</span></td>
+            <td style="font-family:'Fira Mono',monospace;color:#ffc85e">Cr</td>
+            <td style="font-family:'Fira Mono',monospace;font-size:0.8rem;color:var(--muted)">[Ar] 4s¹ 3d⁵</td>
+            <td><div class="ox-list"><span class="ox-num">+2</span><span class="ox-num">+3</span><span class="ox-num">+4</span><span class="ox-num">+5</span><span class="ox-num ox-max">+6</span></div></td>
+            <td class="ox-note">Most common: +3, +6</td>
+          </tr>
+          <tr>
+            <td><span class="ox-el" style="color:#ff4d6d">Manganese</span></td>
+            <td style="font-family:'Fira Mono',monospace;color:#ff4d6d">Mn</td>
+            <td style="font-family:'Fira Mono',monospace;font-size:0.8rem;color:var(--muted)">[Ar] 4s² 3d⁵</td>
+            <td><div class="ox-list"><span class="ox-num">+2</span><span class="ox-num">+3</span><span class="ox-num">+4</span><span class="ox-num">+5</span><span class="ox-num">+6</span><span class="ox-num ox-max">+7</span></div></td>
+            <td class="ox-note">Max in 1st series = +7</td>
+          </tr>
+          <tr>
+            <td><span class="ox-el" style="color:#ff8a50">Iron</span></td>
+            <td style="font-family:'Fira Mono',monospace;color:#ff8a50">Fe</td>
+            <td style="font-family:'Fira Mono',monospace;font-size:0.8rem;color:var(--muted)">[Ar] 4s² 3d⁶</td>
+            <td><div class="ox-list"><span class="ox-num">+2</span><span class="ox-num ox-max">+3</span><span class="ox-num" style="opacity:.5">+6</span></div></td>
+            <td class="ox-note">+6 is rare</td>
+          </tr>
+          <tr>
+            <td><span class="ox-el" style="color:#60c0ff">Cobalt</span></td>
+            <td style="font-family:'Fira Mono',monospace;color:#60c0ff">Co</td>
+            <td style="font-family:'Fira Mono',monospace;font-size:0.8rem;color:var(--muted)">[Ar] 4s² 3d⁷</td>
+            <td><div class="ox-list"><span class="ox-num">+2</span><span class="ox-num ox-max">+3</span><span class="ox-num">+4</span></div></td>
+            <td class="ox-note">Most common: +2</td>
+          </tr>
+          <tr>
+            <td><span class="ox-el" style="color:#a8e6a3">Nickel</span></td>
+            <td style="font-family:'Fira Mono',monospace;color:#a8e6a3">Ni</td>
+            <td style="font-family:'Fira Mono',monospace;font-size:0.8rem;color:var(--muted)">[Ar] 4s² 3d⁸</td>
+            <td><div class="ox-list"><span class="ox-num ox-max">+2</span><span class="ox-num" style="opacity:.5">+3 rare</span></div></td>
+            <td class="ox-note">Most common: +2</td>
+          </tr>
+          <tr>
+            <td><span class="ox-el" style="color:#e5a830">Copper</span></td>
+            <td style="font-family:'Fira Mono',monospace;color:#e5a830">Cu</td>
+            <td style="font-family:'Fira Mono',monospace;font-size:0.8rem;color:var(--muted)">[Ar] 4s¹ 3d¹⁰</td>
+            <td><div class="ox-list"><span class="ox-num ox-max">+1</span><span class="ox-num">+2</span></div></td>
+            <td class="ox-note">Min in 1st series = +1</td>
+          </tr>
+          <tr>
+            <td><span class="ox-el" style="color:#9b8afb">Zinc</span></td>
+            <td style="font-family:'Fira Mono',monospace;color:#9b8afb">Zn</td>
+            <td style="font-family:'Fira Mono',monospace;font-size:0.8rem;color:var(--muted)">[Ar] 4s² 3d¹⁰</td>
+            <td><div class="ox-list"><span class="ox-num ox-max">+2</span></div></td>
+            <td class="ox-note">Only +2, always</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Oxidation rules -->
+    <div style="margin-top:40px;">
+      <h3 style="font-family:'Orbitron',monospace;font-size:1rem;color:var(--text);margin-bottom:20px;letter-spacing:2px;">RULES FOR CALCULATING OXIDATION NUMBER</h3>
+      <div class="rules-grid">
+        <div class="rule-item reveal"><div class="rule-num">01</div><div class="rule-text">Oxidation number of any element in pure elemental form = <code>0</code> (Na, Ar, H₂, O₂, Cl₂)</div></div>
+        <div class="rule-item reveal"><div class="rule-num">02</div><div class="rule-text">Oxidation number of elements in Group IA in compounds = <code>+1</code></div></div>
+        <div class="rule-item reveal"><div class="rule-num">03</div><div class="rule-text">Oxidation number of elements in Group IIA in compounds = <code>+2</code></div></div>
+        <div class="rule-item reveal"><div class="rule-num">04</div><div class="rule-text">Oxidation number of O in compounds = <code>-2</code> (except in peroxides: -1, and OF₂: +2)</div></div>
+        <div class="rule-item reveal"><div class="rule-num">05</div><div class="rule-text">Oxidation number of H in compounds = <code>+1</code> (except in metal hydrides: -1)</div></div>
+        <div class="rule-item reveal"><div class="rule-num">06</div><div class="rule-text">Oxidation number of halogens in most compounds = <code>-1</code></div></div>
+        <div class="rule-item reveal"><div class="rule-num">09</div><div class="rule-text">Sum of oxidation numbers of all elements in a compound = <code>zero</code><br>Example: KMnO₄ → K+Mn+4O = 0, Mn = +7</div></div>
+        <div class="rule-item reveal"><div class="rule-num">10</div><div class="rule-text">Sum of oxidation numbers in an atomic group = its <code>charge</code><br>NH₄⁺: N+4H = +1; NO₃⁻: N+3O = -1</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- KEY NOTES -->
+<section id="notes">
+  <div class="section-inner">
+    <div class="section-label">06 — Important Notes ★</div>
+    <h2 class="section-title">Key Notes & <span>Exam Tips</span></h2>
+    <div class="notes-grid">
+
+      <div class="note-card note-cyan reveal">
+        <div class="note-icon">🧬</div>
+        <div class="note-title">Anomalous Config Rule</div>
+        <div class="note-body">
+          An electron "jumps" from <strong>4s → 3d</strong> to achieve a more stable half-filled (d⁵) or completely filled (d¹⁰) sublevel.
+        </div>
+        <div class="note-highlight">
+          Cr: [Ar] 4s¹ 3d⁵ ✓ (not 4s² 3d⁴)<br>
+          Cu: [Ar] 4s¹ 3d¹⁰ ✓ (not 4s² 3d⁹)<br>
+          Mo, Ag, Au follow the same pattern
+        </div>
+      </div>
+
+      <div class="note-card note-gold reveal">
+        <div class="note-icon">⚡</div>
+        <div class="note-title">Electron Removal Order</div>
+        <div class="note-body">
+          When a transition element <strong>loses electrons</strong>, they are removed from the <strong>outermost/farthest sublevel</strong> — which is <strong>s before d</strong>.
+        </div>
+        <div class="note-highlight">
+          Mn: [Ar] 4s² 3d⁵<br>
+          Mn²⁺: [Ar] 3d⁵ (s lost first)<br>
+          Mn³⁺: [Ar] 3d⁴ (then d)
+        </div>
+      </div>
+
+      <div class="note-card note-teal reveal">
+        <div class="note-icon">🔢</div>
+        <div class="note-title">No d⁴ or d⁹ in Elemental Form</div>
+        <div class="note-body">
+          Due to anomalous configurations, <strong>d⁴ and d⁹ do NOT exist</strong> in elemental form — they spontaneously convert to d⁵ or d¹⁰. However, they <strong>can exist in ionic form</strong>.
+        </div>
+        <div class="note-highlight">
+          Cr²⁺: [Ar] 3d⁴ ← exists in ionic form<br>
+          Cu²⁺: [Ar] 3d⁹ ← exists in ionic form
+        </div>
+      </div>
+
+      <div class="note-card note-red reveal">
+        <div class="note-icon">📊</div>
+        <div class="note-title">Oxidation State Trends</div>
+        <div class="note-body">
+          Manganese (Mn) has the <strong>maximum oxidation state (+7)</strong> in the first transition series. Copper (Cu) has the <strong>minimum (+1)</strong>. The max state increases then decreases around Mn.
+        </div>
+        <div class="note-highlight">
+          Max: Sc(+3) → Mn(+7) then decreases<br>
+          Min in series: Cu⁺¹ = +1<br>
+          Max in series: Mn⁺⁷ = +7
+        </div>
+      </div>
+
+      <div class="note-card note-purple reveal">
+        <div class="note-icon">🧲</div>
+        <div class="note-title">Special Properties of Elements</div>
+        <div class="note-body">
+          <strong>Magnetic elements</strong> in the series: Fe and Co<br>
+          <strong>Passivity phenomenon</strong>: Al and Cr<br>
+          <strong>Coinage metals</strong>: Cu, Ag, Au (transition) + Al (representative)
+        </div>
+        <div class="note-highlight">
+          Stainless steel = Fe + Cr<br>
+          Nitinol (shape memory) = Ti + Ni<br>
+          Bronze = Cu + Sn<br>
+          Brass = Cu + Zn
+        </div>
+      </div>
+
+      <div class="note-card note-orange reveal">
+        <div class="note-icon">⚗️</div>
+        <div class="note-title">Catalysts Summary</div>
+        <div class="note-body">
+          Transition metals are excellent catalysts due to their ability to adopt multiple oxidation states and form intermediate compounds.
+        </div>
+        <div class="note-highlight">
+          V₂O₅ → Contact method (H₂SO₄)<br>
+          Fe/Mo → Haber-Bosch (NH₃)<br>
+          FeCl₃ → Halogenation of benzene<br>
+          Ni → Hydrogenation of oils<br>
+          MnO₂ → Decompose H₂O₂<br>
+          ZnCl₂ → Alcohol reactions<br>
+          CuCrO₄ → Reduce carboxylic acids
+        </div>
+      </div>
+
+      <div class="note-card note-cyan reveal">
+        <div class="note-icon">🔬</div>
+        <div class="note-title">Group IB (11) — Special Case</div>
+        <div class="note-body">
+          Elements Cu, Ag, Au in Group IB have oxidation states <strong>more than the group number</strong>. Cu can be +2 even though group number is 1B.
+        </div>
+        <div class="note-highlight">
+          Cu: +1 (d¹⁰), +2 (d⁹ — 1 single e⁻)<br>
+          Ag: +1, +2 (Ag⁺²: Kr, 4d⁹ — 1 single e⁻)<br>
+          Au: +1 (5d⁹), +3 (5d⁸ — 2 single e⁻)
+        </div>
+      </div>
+
+      <div class="note-card note-gold reveal">
+        <div class="note-icon">📋</div>
+        <div class="note-title">Types of Element Usage</div>
+        <div class="note-body">
+          Each element can be used in three forms: <strong>Pure</strong> (elemental state), <strong>Alloy</strong> (mixture of metals), or <strong>Compound</strong> (chemical compound).
+        </div>
+        <div class="note-highlight">
+          Same group → same electronic config of last valence energy levels<br>
+          ∴ Same chemical properties<br>
+          ∴ Graduated physical properties
+        </div>
+      </div>
+
+      <div class="note-card note-teal reveal">
+        <div class="note-icon">🏥</div>
+        <div class="note-title">Medical Applications</div>
+        <div class="note-body">
+          Several transition elements and their compounds have crucial medical uses that appear frequently in exams.
+        </div>
+        <div class="note-highlight">
+          Ti (pure) → implants, joints, bone plates<br>
+          Ti–Ni (Nitinol) → teeth corrections<br>
+          Co-60 → cancer detection & treatment<br>
+          KMnO₄ → antiseptic/disinfectant<br>
+          CuSO₄ (Fehling) → detect glucose/diabetes<br>
+          TiO₂ → UV sunblock protection
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">⚗ Transition Elements</div>
+  <p class="footer-sub">Chemistry Notes — First Transition Series (Sc → Zn) · 2026</p>
+  <p style="color:var(--border);font-size:0.75rem;margin-top:8px;font-family:'Fira Mono',monospace">Built by omar mohamed ismail · All rights reserved</p>
+</footer>
+
+<script>
+// ─── CANVAS PARTICLE ANIMATION ───
+const canvas = document.getElementById('canvas-bg');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.r  = Math.random() * 1.5 + 0.3;
+    this.life = Math.random();
+    this.maxLife = Math.random() * 200 + 100;
+    this.color = Math.random() > 0.5 ? '0,212,255' : '0,255,204';
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy; this.life++;
+    if (this.life > this.maxLife || this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    const a = Math.sin((this.life / this.maxLife) * Math.PI) * 0.6;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color},${a})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+// Draw connecting lines
+function drawLines() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i+1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(0,212,255,${0.08*(1-dist/100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawLines();
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ─── REVEAL ON SCROLL ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
